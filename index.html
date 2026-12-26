@@ -69,7 +69,7 @@ function showCard() {
   document.getElementById("save").onclick = () => {
     const lines = ["BEGIN:VCARD", "VERSION:3.0",
       "N:" + vc(last) + ";" + vc(first) + ";;;",
-      "FN:" + vc(first + " " + last)],
+      "FN:" + vc(first + " " + last),
       "ORG:Birthday Edition"];
     if (nick) lines.push("NICKNAME:" + vc(nick));
     if (tel) lines.push("TEL;TYPE=CELL:" + vc(tel));
