@@ -70,12 +70,15 @@ function showCard() {
     const lines = ["BEGIN:VCARD", "VERSION:3.0",
       "N:" + vc(last) + ";" + vc(first) + ";;;",
       "FN:" + vc(first + " " + last)],
-      "ORG: Birthday Edition"];
+      "ORG:Birthday Edition"];
     if (nick) lines.push("NICKNAME:" + vc(nick));
     if (tel) lines.push("TEL;TYPE=CELL:" + vc(tel));
     if (email) lines.push("EMAIL:" + vc(email));
     if (addr) lines.push("ADR;TYPE=HOME:;;" + vc(addr) + ";;;;");
-    if (instaUrl) {lines.push("item1.URL;type=pref:" + instaUrl); lines.push("item1.X-ABLabel:Instagram");}
+    if (instaUrl) {
+      lines.push("item1.URL;type=pref:" + instaUrl); 
+      lines.push("item1.X-ABLabel:Instagram");
+    }
     if (note) lines.push("NOTE:" + vc(note));
     lines.push("END:VCARD");
 
