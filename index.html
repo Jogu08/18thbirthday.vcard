@@ -6,14 +6,14 @@
 <title>THE 18th CHAPTER - NFC Visitenkarte</title>
 <style>
   * { box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; padding: 20px; min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #f8fafc; background: radial-gradient(circle at top, #3b172b 0%, #110b0e 100%); }
+  body { margin: 0; padding: 20px; min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #a1a1aa; background: radial-gradient(circle at top, #3b172b 0%, #110b0e 100%); }
   #app { width: 100%; max-width: 450px; padding: 28px; border-radius: 22px; background: #1a171c; border: 1.5px solid #5e3446; border-top: 6px solid #ec4899; box-shadow: 0 14px 34px rgba(236,72,153,.14); }
   h1 { background: linear-gradient(90deg, #fdf4ff, #f9d5e5, #fbe3ae);
      -webkit-background-clip: text; background-clip: text; color: transparent; }
   label { display: block; font-size: .82rem; font-weight: 600; margin: 10px 0 4px; }
   input, textarea { width: 100%; padding: 10px 13px; border: 1.5px solid #f8fafc; border-radius: 10px; font-size: 1rem; background: #131115; color: #f5f0f3; }
   input::placeholder, textarea::placeholder { color: #9a969d; } 
-  input:focus, textarea:focus { outline: none; border-color: #da5597; }
+  input:focus, textarea:focus { outline: none; border-color: #a1a1aa; }
   button { width: 100%; padding: 13px; margin-top: 14px; border: 0; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; color: #ffffff; background: linear-gradient(135deg, #ec4899, #f59e0b); }
   button.second { color: #d4d4d8; background: transparent; }
   .detail { margin: 10px 0; padding: 10px 12px; border-radius: 1px; background: #131115; word-break: break-word; }
@@ -89,8 +89,8 @@ function showCard() {
 
 function showForm() {
   app.innerHTML =
-    '<span class="badge">DEIN TEXT</span>' +
-    "<h1>NFC Visitenkarte ausfüllen</h1>" +
+    '<span class="badge">VIP Kontakt zum 18. Geburtstag</span>' +
+    "<h1>Deine NFC Visitenkarte</h1>" +
     "<p>Gebe deine Kontaktdaten ein, damit ich dich immer erreichen kann :D </p>" +
     '<form id="form">' +
     fields.map(([k, label, ph]) =>
