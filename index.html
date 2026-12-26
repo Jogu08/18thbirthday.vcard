@@ -6,19 +6,20 @@
 <title>THE 18th CHAPTER - NFC Visitenkarte</title>
 <style>
   * { box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
-  body { background: linear-gradient(180deg, #2c1522, #120c0e); color: #f5f0f3; }
-  #app { background: #1a171c; border: 1.5px solid #5e3446; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+  body { margin: 0; padding: 20px; min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #f5f0f3; background: linear-gradient(135deg, #2c1522, #120c0e 48%, #fde68a); }
+  #app { width: 100%; max-width: 450px; padding: 28px; border-radius: 22px; background: #1a171c; border: 1.5px solid #5e3446; border-top: 6px solid #ec4899; box-shadow: 0 14px 34px rgba(236,72,153,.14); }
   h1 { background: linear-gradient(90deg, #fdf4ff, #f9d5e5, #fbe3ae);
-       -webkit-background-clip: text; background-clip: text; color: transparent; }
-  #app p, small { color: #a09ca3; }
-  input, textarea { background: #131115; border-color: #3d393f; color: #f5f0f3; }
-  input::placeholder, textarea::placeholder { color: #9a969d; }
+     -webkit-background-clip: text; background-clip: text; color: transparent; }
+  label { display: block; font-size: .82rem; font-weight: 600; margin: 10px 0 4px; }
+  input, textarea { width: 100%; padding: 10px 13px; border: 1.5px solid #fbcfe8; border-radius: 10px; font-size: 1rem; background: #131115; color: #f5f0f3; }
+  input::placeholder, textarea::placeholder { color: #9a969d; } 
   input:focus, textarea:focus { outline: none; border-color: #da5597; }
-  button { background: linear-gradient(135deg, #da5597, #e8a23a); color: #fff; }
-  button.second { background: #2a252d; color: #f5f0f3; }
-  .detail { background: #131115; border: 1px solid #3d393f; }
+  button { width: 100%; padding: 13px; margin-top: 14px; border: 0; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; color: #fff; background: linear-gradient(135deg, #da5597, #e8a23a); }
+  button.second { color: #f5f0f3; background: #2a252d; }
+  .detail { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: #131115; word-break: break-word; }
   a { color: #f08bbd; }
-  .badge { display: inline-block; padding: 6px 16px; border-radius: 99px; font-size: .75rem;
+  small { display: block; margin-top: 8px; color: #7c4d66; }
+ .badge { display: inline-block; padding: 6px 16px; border-radius: 99px; font-size: .75rem;
          font-weight: 800; letter-spacing: 1px; color: #120c0e;
          background: linear-gradient(90deg, #e27bb1, #f0c24b); }
 </style>
