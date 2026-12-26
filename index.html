@@ -1,362 +1,137 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NFC Visitenkarte</title>
-  <style>
-    :root {
-      --pink-400: #f472b6;
-      --pink-500: #ec4899;
-      --pink-300: #f9a8d4;
-      --pink-200: #fbcfe8;
-      --gold-400: #fbbf24;
-      --gold-500: #f59e0b;
-      --gold-200: #fde68a;
-      --text: #3b1d2e;
-      --muted: #7c4d66;
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      padding: 20px;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: var(--text);
-      background: linear-gradient(135deg, var(--pink-200) 0%, #fff5f8 48%, var(--gold-200) 100%);
-    }
-
-    .container {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      width: 100%;
-      max-width: 440px;
-      padding: 28px;
-      border-radius: 22px;
-      border: 1.5px solid var(--pink-300);
-      box-shadow:
-        0 14px 34px rgba(236, 72, 153, 0.14),
-        0 4px 14px rgba(245, 158, 11, 0.12);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .container::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--pink-500), var(--pink-400), var(--gold-400), var(--gold-500));
-    }
-
-    h1 {
-      margin: 4px 0 6px;
-      font-size: 1.45rem;
-      background: linear-gradient(120deg, var(--pink-500), var(--gold-500));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    p.sub {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.45;
-    }
-
-    .avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1.35rem;
-      color: #fff;
-      background: linear-gradient(135deg, var(--pink-500) 0%, var(--pink-400) 50%, var(--gold-400) 100%);
-      border: 2px solid var(--gold-200);
-      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
-    }
-
-    .row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .group {
-      margin-bottom: 13px;
-      flex: 1;
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
-
-    input {
-      width: 100%;
-      padding: 10px 13px;
-      border: 1.5px solid var(--pink-200);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #fffafc;
-      color: var(--text);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input::placeholder {
-      color: #b88da3;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: var(--pink-400);
-      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.22), 0 0 0 1px var(--gold-400);
-      background: #ffffff;
-    }
-
-    button {
-      width: 100%;
-      padding: 13px;
-      margin-top: 10px;
-      background: linear-gradient(135deg, var(--pink-500) 0%, var(--pink-400) 55%, var(--gold-500) 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.28);
-      transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
-    }
-
-    button:hover {
-      filter: brightness(1.04);
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.32);
-      transform: translateY(-1px);
-    }
-
-    button:active {
-      transform: translateY(0);
-    }
-
-    button.secondary {
-      background: linear-gradient(135deg, var(--pink-200), var(--gold-200));
-      color: var(--text);
-      box-shadow: none;
-      border: 1px solid var(--pink-300);
-      margin-top: 10px;
-      font-size: 0.9rem;
-    }
-
-    button.secondary:hover {
-      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.2);
-    }
-
-    .box {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      display: none;
-    }
-
-    .box.ok {
-      display: block;
-      background: linear-gradient(135deg, rgba(251, 207, 232, 0.55), rgba(253, 230, 138, 0.55));
-      border: 1px solid var(--gold-400);
-      color: var(--text);
-    }
-
-    .link-preview {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px dashed var(--pink-400);
-      padding: 9px;
-      border-radius: 8px;
-      font-family: monospace;
-      word-break: break-all;
-      margin: 8px 0;
-      font-size: 0.8rem;
-      color: var(--pink-500);
-    }
-
-    .byte-info {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: right;
-      margin-top: 4px;
-    }
-
-    .card-detail {
-      margin: 10px 0;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, rgba(251, 207, 232, 0.35), rgba(253, 230, 138, 0.25));
-      border: 1px solid var(--pink-200);
-      font-size: 0.95rem;
-    }
-
-    .card-detail a {
-      color: var(--pink-500);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .card-detail a:hover {
-      color: var(--gold-500);
-      text-decoration: underline;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFC Visitenkarte</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; padding: 20px; min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #3b1d2e; background: linear-gradient(135deg, #fbcfe8, #fff5f8 48%, #fde68a); }
+  #app { width: 100%; max-width: 450px; padding: 28px; border-radius: 22px; background: #fff; border: 1.5px solid #f9a8d4; border-top: 6px solid #ec4899; box-shadow: 0 14px 34px rgba(236,72,153,.14); }
+  h1 { margin: 4px 0 12px; font-size: 1.45rem; color: #ec4899; }
+  label { display: block; font-size: .82rem; font-weight: 600; margin: 10px 0 4px; }
+  input, textarea { width: 100%; padding: 10px 13px; border: 1.5px solid #fbcfe8; border-radius: 10px; font-size: 1rem; background: #fffafc; color: #3b1d2e; }
+  button { width: 100%; padding: 13px; margin-top: 14px; border: 0; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; color: #fff; background: linear-gradient(135deg, #ec4899, #f59e0b); }
+  button.second { color: #3b1d2e; background: #fde68a; }
+  .detail { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: #fff1f7; word-break: break-word; }
+  a { color: #ec4899; }
+  small { display: block; margin-top: 8px; color: #7c4d66; }
+</style>
 </head>
 <body>
-  <div class="container" id="app"></div>
+<div id="app"></div>
+<script>
+const app = document.getElementById("app");
 
-  <script>
-    const app = document.getElementById("app");
-    const params = new URLSearchParams(window.location.search);
+// Daten stehen hinter dem # und werden so nicht an den Server geschickt
+const params = new URLSearchParams(location.hash.slice(1) || location.search);
 
-    // MODUS 1: Visitenkarte anzeigen, wenn Daten in der URL stecken
-    if (params.has("f") || params.has("l")) {
-      const first = params.get("f") || "";
-      const last = params.get("l") || "";
-      const org = params.get("o") || "";
-      const tel = params.get("t") || "";
-      const email = params.get("e") || "";
-      const url = params.get("u") || "";
-      const initials = ((first[0] || "") + (last[0] || "")).toUpperCase() || "✨";
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const vc = s => s.trim().replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 
-      app.innerHTML = `
-        <div class="avatar">${escapeHtml(initials)}</div>
-        <h1>${escapeHtml(first)} ${escapeHtml(last)}</h1>
-        ${org ? `<p class="sub">${escapeHtml(org)}</p>` : ""}
-        ${tel ? `<div class="card-detail">📞 <a href="tel:${escapeHtml(tel)}">${escapeHtml(tel)}</a></div>` : ""}
-        ${email ? `<div class="card-detail">✉️ <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></div>` : ""}
-        ${url ? `<div class="card-detail">🌐 <a href="${escapeHtml(url)}" target="_blank">${escapeHtml(url)}</a></div>` : ""}
-        <button id="saveContactBtn">Kontakt speichern (.vcf)</button>
-        <button class="secondary" onclick="window.location.href = window.location.pathname">Eigene NFC-Karte erstellen</button>
-      `;
+const fields = [
+  ["f", "Vorname *", "Lena"],
+  ["l", "Name *", "Müller"],
+  ["n", "Spitzname", "Leni"],
+  ["t", "Telefon", "+49 170 1234567"],
+  ["e", "E-Mail", "lena@example.com"],
+  ["a", "Adresse", "Musterweg 1, 12345 Musterstadt"],
+  ["i", "Instagram", "@lena"],
+  ["s", "Nachricht", "Schön, dich zu kennen!"]
+];
 
-      document.getElementById("saveContactBtn").addEventListener("click", () => {
-        const lines = [
-          "BEGIN:VCARD",
-          "VERSION:3.0",
-          `N;CHARSET=UTF-8:${last};${first};;;`,
-          `FN;CHARSET=UTF-8:${first} ${last}`
-        ];
-        if (org) lines.push(`ORG;CHARSET=UTF-8:${org}`);
-        if (tel) lines.push(`TEL;TYPE=CELL,VOICE:${tel}`);
-        if (email) lines.push(`EMAIL;TYPE=PREF,INTERNET:${email}`);
-        if (url) lines.push(`URL:${url}`);
-        lines.push("END:VCARD");
+function showCard() {
+  const get = k => params.get(k) || "";
+  const [first, last, nick, tel, email, addr, instaRaw, note] = fields.map(x => get(x[0]));
+  const insta = instaRaw.trim()
+    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, "")
+    .replace(/^@/, "").split(/[/?]/)[0];
+  const instaUrl = insta ? "https://instagram.com/" + encodeURIComponent(insta) : "";
+  const row = (icon, html) => '<div class="detail">' + icon + " " + html + "</div>";
 
-        const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `${first}_${last}.vcf`.replace(/[^a-zA-Z0-9äöüÄÖÜß_-]/g, "_");
-        a.click();
-      });
+  app.innerHTML =
+    "<h1>" + esc(first + " " + last) + "</h1>" +
+    (nick ? "<p>„" + esc(nick) + "“</p>" : "") +
+    (tel ? row("📞", '<a href="tel:' + esc(tel.replace(/\s/g, "")) + '">' + esc(tel) + "</a>") : "") +
+    (email ? row("✉️", '<a href="mailto:' + esc(email) + '">' + esc(email) + "</a>") : "") +
+    (addr ? row("📍", esc(addr)) : "") +
+    (insta ? row("📸", '<a href="' + instaUrl + '">@' + esc(insta) + "</a>") : "") +
+    (note ? row("✨", esc(note)) : "") +
+    '<button id="save">Kontakt speichern</button>' +
+    '<button class="second" id="new">Eigene Karte erstellen</button>';
 
-    // MODUS 2: Formular für deinen Gast zum Erstellen & Kopieren des Links
-    } else {
-      app.innerHTML = `
-        <h1>NFC-Link erstellen</h1>
-        <p class="sub">Daten eingeben, Link kopieren und in <strong>NFC Tools</strong> einfügen.</p>
+  document.getElementById("new").onclick = () => { location.href = location.pathname; };
 
-        <form id="linkForm">
-          <div class="row">
-            <div class="group">
-              <label for="first">Vorname *</label>
-              <input type="text" id="first" placeholder="Max" required />
-            </div>
-            <div class="group">
-              <label for="last">Nachname *</label>
-              <input type="text" id="last" placeholder="Mustermann" required />
-            </div>
-          </div>
+  document.getElementById("save").onclick = () => {
+    const lines = ["BEGIN:VCARD", "VERSION:3.0",
+      "N:" + vc(last) + ";" + vc(first) + ";;;",
+      "FN:" + vc(first + " " + last)];
+    if (nick) lines.push("NICKNAME:" + vc(nick));
+    if (tel) lines.push("TEL;TYPE=CELL:" + vc(tel));
+    if (email) lines.push("EMAIL:" + vc(email));
+    if (addr) lines.push("ADR;TYPE=HOME:;;" + vc(addr) + ";;;;");
+    if (instaUrl) lines.push("URL:" + instaUrl);
+    if (note) lines.push("NOTE:" + vc(note));
+    lines.push("END:VCARD");
 
-          <div class="group">
-            <label for="org">Firma</label>
-            <input type="text" id="org" placeholder="Musterfirma GmbH" />
-          </div>
-
-          <div class="group">
-            <label for="tel">Telefon / Mobil</label>
-            <input type="tel" id="tel" placeholder="+491701234567" />
-          </div>
-
-          <div class="group">
-            <label for="email">E-Mail</label>
-            <input type="email" id="email" placeholder="max@beispiel.de" />
-          </div>
-
-          <div class="group">
-            <label for="url">Website (optional)</label>
-            <input type="url" id="url" placeholder="https://beispiel.de" />
-          </div>
-
-          <div class="byte-info" id="byteInfo">Link-Größe: ca. 0 / 504 Bytes (NTAG215)</div>
-          <button type="submit">Link ohne https:// kopieren</button>
-        </form>
-
-        <div id="resultBox" class="box"></div>
-      `;
-
-      const form = document.getElementById("linkForm");
-      const byteInfo = document.getElementById("byteInfo");
-      const resultBox = document.getElementById("resultBox");
-
-      function buildCleanLink() {
-        const q = new URLSearchParams();
-        const f = document.getElementById("first").value.trim();
-        const l = document.getElementById("last").value.trim();
-        const o = document.getElementById("org").value.trim();
-        const t = document.getElementById("tel").value.trim();
-        const e = document.getElementById("email").value.trim();
-        const u = document.getElementById("url").value.trim();
-
-        if (f) q.set("f", f);
-        if (l) q.set("l", l);
-        if (o) q.set("o", o);
-        if (t) q.set("t", t);
-        if (e) q.set("e", e);
-        if (u) q.set("u", u);
-        const baseWithoutProtocol = (window.location.host + window.location.pathname).replace(//$/, "");
-return ${baseWithoutProtocol}/?${q.toString()};
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" }));
+    a.download = "kontakt.vcf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
 }
-form.addEventListener("input", () => {
-const link = buildCleanLink();
-const bytes = new TextEncoder().encode(link).length + 5;
-byteInfo.textContent = Link-Größe: ca. ${bytes} / 504 Bytes (NTAG215);
-byteInfo.style.color = bytes > 490 ? "#ec4899" : "#7c4d66";
-});
-form.addEventListener("submit", async (e) => {
-e.preventDefault();
-const cleanLink = buildCleanLink();
-try {
-await navigator.clipboard.writeText(cleanLink);
-resultBox.className = "box ok";
-resultBox.innerHTML = <strong>✨ In Zwischenablage kopiert (ohne https://):</strong> <div class="link-preview">${escapeHtml(cleanLink)}</div> <strong>So geht's in NFC Tools weiter:</strong><br> 1. <em>Schreiben → Datensatz hinzufügen → URL / URI</em><br> 2. Vorne <strong>https://</strong> stehen lassen<br> 3. Kopierten Link einfügen → <em>OK → Schreiben</em>;
-} catch {
-resultBox.className = "box ok";
-resultBox.innerHTML = <strong>Bitte Link manuell kopieren (ohne https://):</strong> <div class="link-preview">${escapeHtml(cleanLink)}</div>;
+
+function showForm() {
+  app.innerHTML =
+    "<h1>NFC-Link erstellen</h1>" +
+    "<p>Daten eingeben, Link kopieren und in <b>NFC Tools</b> als URL einfügen.</p>" +
+    '<form id="form">' +
+    fields.map(([k, label, ph]) =>
+      '<label for="' + k + '">' + label + "</label>" +
+      '<input id="' + k + '" placeholder="' + ph + '"' + (k === "f" || k === "l" ? " required" : "") + ">"
+    ).join("") +
+    "<button>Link erzeugen</button></form>" +
+    '<div id="result" hidden>' +
+    '<label for="link">Dein Link</label><textarea id="link" rows="4" readonly></textarea>' +
+    '<small id="size"></small>' +
+    '<button id="copy">Link kopieren</button>' +
+    '<button class="second" id="test">Karte testen</button></div>';
+
+  const $ = id => document.getElementById(id);
+
+  $("form").onsubmit = event => {
+    event.preventDefault();
+    const data = new URLSearchParams();
+    fields.forEach(([k]) => { const v = $(k).value.trim(); if (v) data.set(k, v); });
+    const url = location.href.split(/[?#]/)[0] + "#" + data;
+    const bytes = url.replace(/^https:\/\//, "").length;
+    $("link").value = url;
+    $("size").textContent = bytes + " von ca. 490 Byte" + (bytes > 490 ? " – zu lang, bitte kürzen!" : " – passt auf NTAG215") +
+      (location.protocol === "file:" ? ". Achtung: Seite erst online stellen, dieser Link geht nur auf diesem Gerät." : "");
+    $("result").hidden = false;
+    $("copy").textContent = "Link kopieren";
+  };
+
+  $("copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($("link").value);
+      $("copy").textContent = "Kopiert ✓";
+    } catch {
+      $("link").select();
+      $("copy").textContent = "Markiert – bitte manuell kopieren";
+    }
+  };
+
+  $("test").onclick = () => { location.href = $("link").value; };
 }
-});
+
+function render() {
+  params.has("f") ? showCard() : showForm();
 }
-function escapeHtml(str) {
-return str.replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m]));
-}
+window.addEventListener("hashchange", () => location.reload());
+render();
+</script>
+</body>
+</html>
