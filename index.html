@@ -75,7 +75,7 @@ function showCard() {
     if (tel) lines.push("TEL;TYPE=CELL:" + vc(tel));
     if (email) lines.push("EMAIL:" + vc(email));
     if (addr) lines.push("ADR;TYPE=HOME:;;" + vc(addr) + ";;;;");
-    if (instaUrl) lines.push("URL:" + instaUrl);
+    if (instaUrl) lines.push("item1.URL;type=pref:" + instaUrl); lines push("item1.X-ABLabel:Instagram");
     if (note) lines.push("NOTE:" + vc(note));
     lines.push("END:VCARD");
 
